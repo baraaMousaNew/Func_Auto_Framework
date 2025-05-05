@@ -9,11 +9,14 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
-public class PlaywrightFirefoxOptions implements BrowserOptions<BrowserType.LaunchOptions> {
+public class PlaywrightFirefoxOptions implements BrowserOptions<BrowserType.LaunchOptions, List<String>> {
 
     @Override
     public BrowserType.LaunchOptions getBrowserOptions() {
         BrowserType.LaunchOptions launchOptions = new BrowserType.LaunchOptions();
+        launchOptions.setHeadless(Platform.PlatformProperties.headless);
+        launchOptions.setTimeout(Platform.PlatformProperties.scriptTimeoutSeconds);
+        launchOptions.setSlowMo(200);
         launchOptions.setArgs(this.arguments(new ArrayList<>()));
         return launchOptions;
     }
@@ -21,7 +24,6 @@ public class PlaywrightFirefoxOptions implements BrowserOptions<BrowserType.Laun
     @Override
     public List<String> arguments(List<String> list) {
         HashMap<BrowserArgs, Boolean> args = new HashMap<>();
-        args.put(BrowserArgs.HEADLESS, Platform.PlatformProperties.headless);
         args.put(BrowserArgs.MAXIMIZED, Platform.PlatformProperties.maximized);
         for(BrowserArgs key: args.keySet()){
             if(args.get(key)){

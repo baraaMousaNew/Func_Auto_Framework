@@ -75,4 +75,11 @@ public class WaitBeforeSeleniumDecorator implements Actions<By> {
     public void switchToCurrentTab(int tabOrder) {
         this.actions.switchToCurrentTab(tabOrder);
     }
+
+    @Override
+    public void dragAndDrop(By locatorFrom, By locatorTo) {
+        ElementWait.waitForElementVisible(locatorFrom);
+        ElementWait.waitForElementVisible(locatorTo);
+        this.actions.dragAndDrop(locatorFrom, locatorTo);
+    }
 }

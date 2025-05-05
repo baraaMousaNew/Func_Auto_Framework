@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
-public class SeleniumChromeOptions implements BrowserOptions<ChromeOptions> {
+public class SeleniumChromeOptions implements BrowserOptions<ChromeOptions, List<String>> {
     /**
      * Check: https://www.selenium.dev/documentation/webdriver/browsers/chrome/
      * && https://peter.sh/experiments/chromium-command-line-switches/
@@ -19,6 +19,7 @@ public class SeleniumChromeOptions implements BrowserOptions<ChromeOptions> {
     @Override
     public ChromeOptions getBrowserOptions() {
         ChromeOptions chromeOptions = new ChromeOptions();
+        //setScriptTimeout is a Selenium Timeout that specifies the time to wait for an asynchronous script to finish execution before throwing an error.
         chromeOptions.setScriptTimeout(
                         Duration.ofMillis(Platform.PlatformProperties.scriptTimeoutSeconds)).
                 setPageLoadTimeout(Duration.ofMillis(Platform.PlatformProperties.setPageLoadTimeout))

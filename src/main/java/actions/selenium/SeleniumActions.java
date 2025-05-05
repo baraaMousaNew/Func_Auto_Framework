@@ -14,6 +14,7 @@ public class SeleniumActions implements Actions<WebElement> {
     @Override
     public void navigate(String url) {
         DriverManager.getDriver().get(Platform.PlatformProperties.baseUrl + url);
+//        DriverManager.getDriver().get(url);
     }
 
     @Override
@@ -69,5 +70,11 @@ public class SeleniumActions implements Actions<WebElement> {
     public void switchToCurrentTab(int tabOrder) {
         Set<String> handles = DriverManager.getDriver().getWindowHandles();
         DriverManager.getDriver().switchTo().window((String)handles.toArray()[tabOrder]);
+    }
+
+    @Override
+    public void dragAndDrop(WebElement locatorFrom, WebElement locatorTo) {
+        org.openqa.selenium.interactions.Actions actions = new org.openqa.selenium.interactions.Actions(DriverManager.getDriver());
+        actions.dragAndDrop(locatorFrom, locatorTo).build().perform();
     }
 }

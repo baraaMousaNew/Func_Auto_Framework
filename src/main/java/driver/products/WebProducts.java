@@ -2,7 +2,11 @@ package driver.products;
 
 import driver.browser_options.BrowserOptions;
 
-public interface WebProducts <T,U>{
+public interface WebProducts<LocalDriver,LocalDriverOptions,RemoteDriver,RemoteDriverOptions, Z, Capabilities>{
 
-    T createInstance(BrowserOptions<U> browserOptions);
+    LocalDriver createLocalInstance(BrowserOptions<LocalDriverOptions, Z> browserOptions);
+
+    RemoteDriver createDockerInstance(BrowserOptions<RemoteDriverOptions, Z> browserOptions);
+
+    RemoteDriver createLambdaInstance(BrowserOptions<Capabilities, Capabilities> browserOptions);
 }

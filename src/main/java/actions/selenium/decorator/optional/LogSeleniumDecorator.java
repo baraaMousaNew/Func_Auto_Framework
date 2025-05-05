@@ -6,11 +6,11 @@ import io.qameta.allure.Allure;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
-public class LogSeleniumDecorator implements Actions<By> {
+public class LogSeleniumDecorator implements Actions<String> {
 
-    private final Actions<By> actions;
+    private final Actions<String> actions;
 
-    public LogSeleniumDecorator(Actions<By> actions) {
+    public LogSeleniumDecorator(Actions<String> actions) {
         this.actions = actions;
     }
 
@@ -21,55 +21,55 @@ public class LogSeleniumDecorator implements Actions<By> {
     }
 
     @Override
-    public void click(By element) {
+    public void click(String element) {
         Allure.addAttachment("Click", "text/plain", "Element: " + element);
         this.actions.click(element);
     }
 
     @Override
-    public void fillText(By element, String value) {
+    public void fillText(String element, String value) {
         Allure.addAttachment("Fill Text", "text/plain", "Value: " + value + "\nElement: " + element);
         this.actions.fillText(element, value);
     }
 
     @Override
-    public void doubleClick(By element) {
+    public void doubleClick(String element) {
         Allure.addAttachment("Double Click", "text/plain", "Element: " + element);
         this.actions.doubleClick(element);
     }
 
     @Override
-    public void check(By element) {
+    public void check(String element) {
         Allure.addAttachment("Check Checkbox", "text/plain", "Element: " + element);
         this.actions.check(element);
     }
 
     @Override
-    public void uncheck(By element) {
+    public void uncheck(String element) {
         Allure.addAttachment("Uncheck Checkbox", "text/plain", "Element: " + element);
         this.actions.uncheck(element);
     }
 
     @Override
-    public void hover(By element) {
+    public void hover(String element) {
         Allure.addAttachment("Hover", "text/plain", "Element: " + element);
         this.actions.hover(element);
     }
 
     @Override
-    public void clear(By element) {
+    public void clear(String element) {
         Allure.addAttachment("Clear Element", "text/plain", "Element: " + element);
         this.actions.clear(element);
     }
 
     @Override
-    public void selectByValue(By element, String value) {
+    public void selectByValue(String element, String value) {
         Allure.addAttachment("Select From Drop-list By Value", "text/plain", "Value: " + value + "\nElement: " + element);
         this.actions.selectByValue(element, value);
     }
 
     @Override
-    public void selectByIndex(By element, int index) {
+    public void selectByIndex(String element, int index) {
         Allure.addAttachment("Select From Drop-list By Index", "text/plain", "Index: " + index + "\nElement: " + element);
         this.actions.selectByIndex(element, index);
     }
@@ -78,5 +78,11 @@ public class LogSeleniumDecorator implements Actions<By> {
     public void switchToCurrentTab(int tabOrder) {
         Allure.addAttachment("Switch to Tab", "text/plain", "Tab Index: " + tabOrder);
         this.actions.switchToCurrentTab(tabOrder);
+    }
+
+    @Override
+    public void dragAndDrop(String locatorFrom, String locatorTo) {
+        Allure.addAttachment("Drag and drop", "text/plain", "Drag from: " + locatorFrom + "\n" + "drop at: " + locatorTo);
+        this.actions.dragAndDrop(locatorFrom, locatorTo);
     }
 }

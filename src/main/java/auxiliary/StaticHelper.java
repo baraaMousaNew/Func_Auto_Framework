@@ -2,6 +2,7 @@ package auxiliary;
 
 import driver.DriverManager;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebElement;
 
 public class StaticHelper {
@@ -13,7 +14,14 @@ public class StaticHelper {
     }
 
     public static void seleniumLowlight(WebElement element){
-        JavascriptExecutor js = (JavascriptExecutor) DriverManager.getDriver();
-        js.executeScript("arguments[0].removeAttribute('style')", element);
+        try{
+            JavascriptExecutor js = (JavascriptExecutor) DriverManager.getDriver();
+            js.executeScript("arguments[0].removeAttribute('style')", element);
+        }catch (StaleElementReferenceException e){
+
+        }
+
     }
+
+
 }

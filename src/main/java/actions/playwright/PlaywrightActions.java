@@ -16,6 +16,7 @@ public class PlaywrightActions implements Actions<Locator> {
     @Override
     public void navigate(String url) {
         DriverManager.getPage().navigate(Platform.PlatformProperties.baseUrl + url);
+//        DriverManager.getPage().navigate(url);
     }
 
     @Override
@@ -67,5 +68,10 @@ public class PlaywrightActions implements Actions<Locator> {
     public void switchToCurrentTab(int tabOrder) {
         List<Page> pages = DriverManager.getContext().pages();
         DriverManager.setPage(pages.get(tabOrder));
+    }
+
+    @Override
+    public void dragAndDrop(Locator locatorFrom, Locator locatorTo) {
+        locatorFrom.dragTo(locatorTo);
     }
 }

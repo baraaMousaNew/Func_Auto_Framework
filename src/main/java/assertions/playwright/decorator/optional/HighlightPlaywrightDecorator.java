@@ -94,4 +94,5 @@ public class HighlightPlaywrightDecorator implements Assertions<Locator> {
         element.highlight();
         this.assertions.assertElementValueNotEqual(element, value);
     }
+
 }

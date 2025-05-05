@@ -90,4 +90,6 @@ public class SeleniumAssertions implements Assertions<WebElement> {
         String fieldValue = (String) js.executeScript("return arguments[0].value;", element);
         Assert.assertNotEquals(fieldValue, value);
     }
+
+
 }

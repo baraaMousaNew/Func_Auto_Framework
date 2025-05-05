@@ -23,4 +23,7 @@ public interface Actions <T>{
     void selectByIndex(T element, int index);
 
     void switchToCurrentTab(int tabOrder);
+
+    void dragAndDrop(T locatorFrom, T locatorTo);
+
 }

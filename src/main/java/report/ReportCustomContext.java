@@ -11,6 +11,7 @@ import assertions.selenium.decorator.optional.LogSeleniumDecorator;
 import assertions.selenium.decorator.optional.LowlightSeleniumDecorator;
 import assertions.selenium.decorator.optional.WaitBeforeSeleniumDecorator;
 import config_resources.config.Platform;
+import driver.DriverManager;
 import driver.enums.AutomationToolsEnum;
 import report.playwright.PlaywrightReportCustom;
 import report.selenium.SeleniumReportCustom;
@@ -19,20 +20,20 @@ import java.util.Objects;
 
 public class ReportCustomContext {
 
-    private static ReportCustom reportCustom;
+    private ReportCustom reportCustom;
 
-    public static ReportCustom getReportCustom(){
+    public ReportCustom getReportCustom(){
         if(Objects.isNull(reportCustom)){
             reportCustom = initializeReportCustom();
         }
         return reportCustom;
     }
 
-    private static synchronized ReportCustom initializeReportCustom(){
+    private ReportCustom initializeReportCustom(){
         if(Objects.isNull(reportCustom)){
-            if(Objects.equals(Platform.PlatformProperties.tool, AutomationToolsEnum.SELENIUM.label)){
+            if(Objects.equals(DriverManager.getTool(), AutomationToolsEnum.SELENIUM)){
                 reportCustom = new SeleniumReportCustom();
-            } else if (Objects.equals(Platform.PlatformProperties.tool, AutomationToolsEnum.PLAYWRIGHT.label)) {
+            } else if (Objects.equals(DriverManager.getTool(), AutomationToolsEnum.PLAYWRIGHT)) {
                reportCustom = new PlaywrightReportCustom();
             }else {
                 throw new UnsupportedOperationException("Unsupported tool value in platform property file");

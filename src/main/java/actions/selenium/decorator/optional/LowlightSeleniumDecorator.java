@@ -75,4 +75,11 @@ public class LowlightSeleniumDecorator implements Actions<WebElement> {
     public void switchToCurrentTab(int tabOrder) {
         this.actions.switchToCurrentTab(tabOrder);
     }
+
+    @Override
+    public void dragAndDrop(WebElement locatorFrom, WebElement locatorTo) {
+        this.actions.dragAndDrop(locatorFrom, locatorTo);
+        StaticHelper.seleniumLowlight(locatorFrom);
+        StaticHelper.seleniumLowlight(locatorTo);
+    }
 }

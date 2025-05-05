@@ -76,4 +76,11 @@ public class LocateSeleniumDecorator implements Actions<By> {
     public void switchToCurrentTab(int tabOrder) {
         this.actions.switchToCurrentTab(tabOrder);
     }
+
+    @Override
+    public void dragAndDrop(By locatorFrom, By locatorTo) {
+        WebElement from = DriverManager.getDriver().findElement(locatorFrom);
+        WebElement to = DriverManager.getDriver().findElement(locatorTo);
+        this.actions.dragAndDrop(from, to);
+    }
 }

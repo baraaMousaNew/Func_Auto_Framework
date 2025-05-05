@@ -103,4 +103,6 @@ public class LocateSeleniumDecorator implements Assertions<By> {
         WebElement webElement = DriverManager.getDriver().findElement(element);
         this.assertions.assertElementValueNotEqual(webElement, value);
     }
+
+
 }

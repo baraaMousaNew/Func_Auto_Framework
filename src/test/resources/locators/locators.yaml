@@ -1,0 +1,8 @@
+locator_1: /signin?from=%2F
+locator_2: 'id=:r2:'
+locator_3: id=outlined-adornment-password
+locator_4: css=.MuiButton-contained
+locator_5: css=.MuiPaper-root
+locator_6: css=.MuiAlert-message
+locator_7: css=.MuiButton-outlined
+locator_8: linkText=Terms of Service

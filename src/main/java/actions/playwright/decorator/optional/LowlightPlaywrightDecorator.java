@@ -65,4 +65,9 @@ public class LowlightPlaywrightDecorator implements Actions<Locator> {
     public void switchToCurrentTab(int tabOrder) {
         this.actions.switchToCurrentTab(tabOrder);
     }
+
+    @Override
+    public void dragAndDrop(Locator locatorFrom, Locator locatorTo) {
+        this.actions.dragAndDrop(locatorFrom, locatorTo);
+    }
 }

@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
-public class SeleniumFirefoxOptions implements BrowserOptions<FirefoxOptions> {
+public class SeleniumFirefoxOptions implements BrowserOptions<FirefoxOptions, List<String>> {
 
     @Override
     public FirefoxOptions getBrowserOptions() {

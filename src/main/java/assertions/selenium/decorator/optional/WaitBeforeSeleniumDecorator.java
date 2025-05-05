@@ -95,4 +95,6 @@ public class WaitBeforeSeleniumDecorator implements Assertions<By> {
         ElementWait.waitForElementPresent(element);
         this.assertions.assertElementValueNotEqual(element, value);
     }
+
+
 }

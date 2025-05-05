@@ -75,4 +75,11 @@ public class LocatePlaywrightDecorator implements Actions<String> {
     public void switchToCurrentTab(int tabOrder) {
         this.actions.switchToCurrentTab(tabOrder);
     }
+
+    @Override
+    public void dragAndDrop(String locatorFrom, String locatorTo) {
+        Locator from = DriverManager.getPage().locator(locatorFrom);
+        Locator to = DriverManager.getPage().locator(locatorTo);
+        this.actions.dragAndDrop(from, to);
+    }
 }

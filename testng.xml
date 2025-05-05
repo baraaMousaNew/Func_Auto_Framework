@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<suite name="test" parallel="methods" thread-count="10">
+
+<suite name="suite" parallel="methods" thread-count="2">
     <listeners>
-
+        <listener class-name="listener.TestListener"/>
     </listeners>
-    <test name="test">
+    <test name="regression">
         <classes>
-
+            <!--class name="Example"/-->
+            <!--class name="DefaultSuite"/-->
+            <class name="HomepageNabula"/>
         </classes>
     </test>
 </suite>

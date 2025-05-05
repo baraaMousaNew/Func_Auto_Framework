@@ -1,0 +1,45 @@
+Any error which displays in the console for something worker(), it's from playwright. When playwright
+throws reaches an exception, it executes this function, so sometimes the playwright doesn't show a good
+stacktrace and only shows the error message related to worker().
+
+In one case, an element didn't appear in the page, so the wait failed, and the stacktrace showed the
+following when the test was executed using playwright:
+
+Call log:
+-   - waiting for locator(".dndnode:nth-child(1) > .plus-icon > img")
+
+	at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:52)
+	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+	at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+	at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+	at com.microsoft.playwright.impl.FrameImpl.clickImpl(FrameImpl.java:252)
+	at com.microsoft.playwright.impl.FrameImpl.lambda$click$8(FrameImpl.java:243)
+	at com.microsoft.playwright.impl.LoggingSupport.lambda$withLogging$0(LoggingSupport.java:36)
+	at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+	at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+	at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:35)
+	at com.microsoft.playwright.impl.FrameImpl.click(FrameImpl.java:243)
+	at com.microsoft.playwright.impl.LocatorImpl.click(LocatorImpl.java:174)
+	at com.microsoft.playwright.Locator.click(Locator.java:2508)
+	at actions.playwright.PlaywrightActions.click(PlaywrightActions.java:24)
+	at actions.playwright.PlaywrightActions.click(PlaywrightActions.java:13)
+	at actions.playwright.decorator.optional.LowlightPlaywrightDecorator.click(LowlightPlaywrightDecorator.java:21)
+	at actions.playwright.decorator.optional.LowlightPlaywrightDecorator.click(LowlightPlaywrightDecorator.java:6)
+	at actions.playwright.decorator.optional.HighlightPlaywrightDecorator.click(HighlightPlaywrightDecorator.java:22)
+	at actions.playwright.decorator.optional.HighlightPlaywrightDecorator.click(HighlightPlaywrightDecorator.java:6)
+	at actions.playwright.decorator.LocatePlaywrightDecorator.click(LocatePlaywrightDecorator.java:23)
+	at actions.playwright.decorator.LocatePlaywrightDecorator.click(LocatePlaywrightDecorator.java:7)
+	at actions.playwright.decorator.optional.LogPlaywrightDecorator.click(LogPlaywrightDecorator.java:25)
+	at actions.playwright.decorator.optional.LogPlaywrightDecorator.click(LogPlaywrightDecorator.java:8)
+	at DefaultSuite.tc_39(DefaultSuite.java:26)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+
+

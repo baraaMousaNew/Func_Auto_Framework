@@ -15,13 +15,13 @@ public class WaitAfterSeleniumDecorator implements Actions<WebElement> {
     @Override
     public void navigate(String url) {
         this.actions.navigate(url);
-        new PageWaitContext().getPageWait().waitPageFullyLoad();
+        PageWaitContext.getPageWait().waitPageFullyLoad();
     }
 
     @Override
     public void click(WebElement element) {
         this.actions.click(element);
-        new PageWaitContext().getPageWait().waitPageFullyLoad();
+        PageWaitContext.getPageWait().waitPageFullyLoad();
     }
 
     @Override
@@ -32,7 +32,7 @@ public class WaitAfterSeleniumDecorator implements Actions<WebElement> {
     @Override
     public void doubleClick(WebElement element) {
         this.actions.doubleClick(element);
-        new PageWaitContext().getPageWait().waitPageFullyLoad();
+        PageWaitContext.getPageWait().waitPageFullyLoad();
     }
 
     @Override
@@ -68,6 +68,12 @@ public class WaitAfterSeleniumDecorator implements Actions<WebElement> {
     @Override
     public void switchToCurrentTab(int tabOrder) {
         this.actions.switchToCurrentTab(tabOrder);
-        new PageWaitContext().getPageWait().waitPageFullyLoad();
+        PageWaitContext.getPageWait().waitPageFullyLoad();
+    }
+
+    @Override
+    public void dragAndDrop(WebElement locatorFrom, WebElement locatorTo) {
+        this.actions.dragAndDrop(locatorFrom, locatorTo);
+        PageWaitContext.getPageWait().waitPageFullyLoad();
     }
 }

@@ -94,4 +94,6 @@ public class LogPlaywrightDecorator implements Assertions<String> {
         Allure.addAttachment("Assert Element Value Equal Not Equal", "text/plain", "Element: " + element + "\nValue: " + value);
         this.assertions.assertElementValueNotEqual(element, value);
     }
+
+
 }

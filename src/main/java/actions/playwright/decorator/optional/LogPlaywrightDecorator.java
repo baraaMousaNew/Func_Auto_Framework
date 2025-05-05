@@ -78,4 +78,10 @@ public class LogPlaywrightDecorator implements Actions<String> {
         Allure.addAttachment("Switch to Tab", "text/plain", "Tab Index: " + tabOrder);
         this.actions.switchToCurrentTab(tabOrder);
     }
+
+    @Override
+    public void dragAndDrop(String locatorFrom, String locatorTo) {
+        Allure.addAttachment("Drag and drop", "text/plain", "Drag from: " + locatorFrom + "\n" + "drop at: " + locatorTo);
+        this.actions.dragAndDrop(locatorFrom, locatorTo);
+    }
 }

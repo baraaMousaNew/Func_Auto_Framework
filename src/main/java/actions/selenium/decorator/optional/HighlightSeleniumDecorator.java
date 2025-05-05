@@ -77,4 +77,11 @@ public class HighlightSeleniumDecorator implements Actions<WebElement> {
     public void switchToCurrentTab(int tabOrder) {
         this.actions.switchToCurrentTab(tabOrder);
     }
+
+    @Override
+    public void dragAndDrop(WebElement locatorFrom, WebElement locatorTo) {
+        StaticHelper.seleniumHighlight(locatorFrom, Colors.RED);
+        StaticHelper.seleniumHighlight(locatorTo, Colors.RED);
+        this.actions.dragAndDrop(locatorFrom, locatorTo);
+    }
 }

@@ -74,4 +74,11 @@ public class HighlightPlaywrightDecorator implements Actions<Locator> {
     public void switchToCurrentTab(int tabOrder) {
         this.actions.switchToCurrentTab(tabOrder);
     }
+
+    @Override
+    public void dragAndDrop(Locator locatorFrom, Locator locatorTo) {
+        locatorFrom.highlight();
+        locatorTo.highlight();
+        this.actions.dragAndDrop(locatorFrom, locatorTo);
+    }
 }

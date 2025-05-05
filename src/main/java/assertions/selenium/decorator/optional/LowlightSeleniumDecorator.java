@@ -95,4 +95,6 @@ public class LowlightSeleniumDecorator implements Assertions<WebElement> {
         this.assertions.assertElementValueNotEqual(element, value);
         StaticHelper.seleniumLowlight(element);
     }
+
+
 }

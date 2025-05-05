@@ -95,4 +95,6 @@ public class LocatePlaywrightDecorator implements Assertions<String> {
         Locator locator = DriverManager.getPage().locator(element);
         this.assertions.assertElementValueNotEqual(locator, value);
     }
+
+
 }

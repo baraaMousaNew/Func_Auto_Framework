@@ -95,4 +95,6 @@ public class HighlightSeleniumDecorator implements Assertions<WebElement> {
         StaticHelper.seleniumHighlight(element, Colors.BLUE);
         this.assertions.assertElementValueNotEqual(element, value);
     }
+
+
 }
