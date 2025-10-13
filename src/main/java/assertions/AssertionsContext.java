@@ -7,6 +7,7 @@ import assertions.playwright.decorator.LocatePlaywrightDecorator;
 import assertions.playwright.decorator.PreLocatePlaywrightDecorator;
 import assertions.playwright.decorator.optional.HighlightPlaywrightDecorator;
 import assertions.playwright.decorator.optional.LogPlaywrightDecorator;
+import assertions.playwright.decorator.optional.WaitPlaywrightDecorator;
 import assertions.selenium.SeleniumAssertions;
 import assertions.selenium.decorator.LocateSeleniumDecorator;
 import assertions.selenium.decorator.PreByLocateSeleniumDecorator;
@@ -42,9 +43,9 @@ public class AssertionsContext {
                 }
             } else if (Objects.equals(DriverManager.getTool(), AutomationToolsEnum.PLAYWRIGHT)) {
                 if(!Platform.PlatformProperties.useCentralizedLocators){
-                    assertions = new LogPlaywrightDecorator(new PreLocatePlaywrightDecorator(new LocatePlaywrightDecorator(new HighlightPlaywrightDecorator(new PlaywrightAssertions()))));
+                    assertions = new LogPlaywrightDecorator(new PreLocatePlaywrightDecorator(new LocatePlaywrightDecorator(new WaitPlaywrightDecorator(new HighlightPlaywrightDecorator(new PlaywrightAssertions())))));
                 }else {
-                    assertions = new ExtractCentralizedLocatorDecorator(new LogPlaywrightDecorator(new PreLocatePlaywrightDecorator(new LocatePlaywrightDecorator(new HighlightPlaywrightDecorator(new PlaywrightAssertions())))));
+                    assertions = new ExtractCentralizedLocatorDecorator(new LogPlaywrightDecorator(new PreLocatePlaywrightDecorator(new LocatePlaywrightDecorator(new WaitPlaywrightDecorator(new HighlightPlaywrightDecorator(new PlaywrightAssertions()))))));
                 }
             }else {
                 throw new UnsupportedOperationException("Unsupported tool value in platform property file");

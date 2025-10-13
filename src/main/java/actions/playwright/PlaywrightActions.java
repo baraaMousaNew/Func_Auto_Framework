@@ -3,11 +3,15 @@ package actions.playwright;
 import actions.Actions;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.options.LoadState;
+import com.microsoft.playwright.options.ScreenshotAnimations;
 import com.microsoft.playwright.options.SelectOption;
 import config_resources.config.Platform;
 import driver.DriverCollection;
 import driver.DriverManager;
+import screenshots.ScreenshotContext;
 
+import java.nio.file.Paths;
 import java.util.List;
 
 public class PlaywrightActions implements Actions<Locator> {
@@ -15,8 +19,8 @@ public class PlaywrightActions implements Actions<Locator> {
 
     @Override
     public void navigate(String url) {
-        DriverManager.getPage().navigate(Platform.PlatformProperties.baseUrl + url);
-//        DriverManager.getPage().navigate(url);
+//        DriverManager.getPage().navigate(Platform.PlatformProperties.baseUrl + url);
+        DriverManager.getPage().navigate(url);
     }
 
     @Override
@@ -74,4 +78,26 @@ public class PlaywrightActions implements Actions<Locator> {
     public void dragAndDrop(Locator locatorFrom, Locator locatorTo) {
         locatorFrom.dragTo(locatorTo);
     }
+
+    @Override
+    public void reloadPage() {
+        DriverManager.getPage().reload();
+    }
+
+    @Override
+    public void changeElementText(Locator element, String text) {
+        element.evaluate("el => el.textContent = '" + text + "'");
+    }
+
+    @Override
+    public String getElementText(Locator element) {
+        return element.textContent();
+    }
+
+    @Override
+    public List<String> getElementTexts(Locator element) {
+        return element.allTextContents();
+    }
+
+
 }

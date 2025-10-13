@@ -4,6 +4,8 @@ import locators.LocatorsContext;
 import locators.centralized.CentralizedLocators;
 import org.openqa.selenium.By;
 
+import java.util.List;
+
 public class ExtractCentralizedLocatorDecorator implements Actions<String>{
 
     private final Actions<String> actions;
@@ -83,4 +85,28 @@ public class ExtractCentralizedLocatorDecorator implements Actions<String>{
         String locator2 = CentralizedLocators.getInstance().getLocator(locatorTo);
         this.actions.dragAndDrop(locator1, locator2);
     }
+
+    @Override
+    public void reloadPage() {
+        this.actions.reloadPage();
+    }
+
+    @Override
+    public void changeElementText(String element, String text) {
+        String locator = CentralizedLocators.getInstance().getLocator(element);
+        this.actions.changeElementText(locator, text);
+    }
+
+    @Override
+    public String getElementText(String element) {
+        String locator = CentralizedLocators.getInstance().getLocator(element);
+        return this.actions.getElementText(locator);
+    }
+
+    @Override
+    public List<String> getElementTexts(String element) {
+        String locator = CentralizedLocators.getInstance().getLocator(element);
+        return this.actions.getElementTexts(locator);
+    }
+
 }

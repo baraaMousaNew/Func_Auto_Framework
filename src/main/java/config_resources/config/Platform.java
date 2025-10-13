@@ -97,6 +97,18 @@ public interface Platform extends Config{
     @Key("lambdaPlaywrightURL")
     String lambdaPlaywrightURL();
 
+    @Key("screenshotsPath")
+    String screenshotsPath();
+
+    @Key("aiTestData")
+    String aiTestData();
+
+    @Key("aiSimilarityThreshold")
+    double aiSimilarityThreshold();
+
+    @Key("aiHallucinationThreshold")
+    double aiHallucinationThreshold();
+
 
     class PlatformProperties{
 
@@ -129,5 +141,9 @@ public interface Platform extends Config{
         public static String projectName = platform.projectName();
         public static String lambdaGrid = platform.lambdaGrid();
         public static String lambdaPlaywrightURL = platform.lambdaPlaywrightURL();
+        public static String screenshotsPath = platform.screenshotsPath();
+        public static String aiTestData = platform.aiTestData();
+        public static double aiSimilarityThreshold = platform.aiSimilarityThreshold();
+        public static double aiHallucinationThreshold = platform.aiHallucinationThreshold();
     }
 }

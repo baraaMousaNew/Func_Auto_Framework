@@ -4,12 +4,11 @@
 <suite name="suite" parallel="methods" thread-count="2">
     <listeners>
         <listener class-name="listener.TestListener"/>
+        <listener class-name="listener.ConfigListener"/>
     </listeners>
     <test name="regression">
         <classes>
-            <!--class name="Example"/-->
-            <!--class name="DefaultSuite"/-->
-            <class name="HomepageNabula"/>
+            <class name="DefaultSuite"/>
         </classes>
     </test>
 </suite>

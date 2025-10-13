@@ -7,14 +7,15 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.Select;
 
+import java.util.List;
 import java.util.Set;
 
 public class SeleniumActions implements Actions<WebElement> {
 
     @Override
     public void navigate(String url) {
-        DriverManager.getDriver().get(Platform.PlatformProperties.baseUrl + url);
-//        DriverManager.getDriver().get(url);
+//        DriverManager.getDriver().get(Platform.PlatformProperties.baseUrl + url);
+        DriverManager.getDriver().get(url);
     }
 
     @Override
@@ -77,4 +78,27 @@ public class SeleniumActions implements Actions<WebElement> {
         org.openqa.selenium.interactions.Actions actions = new org.openqa.selenium.interactions.Actions(DriverManager.getDriver());
         actions.dragAndDrop(locatorFrom, locatorTo).build().perform();
     }
+
+    @Override
+    public void reloadPage() {
+        DriverManager.getDriver().navigate().refresh();
+    }
+
+    @Override
+    public void changeElementText(WebElement element, String text) {
+
+    }
+
+    @Override
+    public String getElementText(WebElement element) {
+        return "";
+    }
+
+    @Override
+    public List<String> getElementTexts(WebElement element) {
+        return List.of();
+    }
+
+
+
 }

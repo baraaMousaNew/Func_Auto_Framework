@@ -5,6 +5,8 @@ import com.microsoft.playwright.Locator;
 import config_resources.config.Platform;
 import io.qameta.allure.Allure;
 
+import java.util.List;
+
 public class LogPlaywrightDecorator implements Actions<String> {
 
     private final Actions<String> actions;
@@ -15,7 +17,8 @@ public class LogPlaywrightDecorator implements Actions<String> {
 
     @Override
     public void navigate(String url) {
-        Allure.addAttachment("Navigate", "text/plain", Platform.PlatformProperties.baseUrl + url);
+//        Allure.addAttachment("Navigate", "text/plain", Platform.PlatformProperties.baseUrl + url);
+        Allure.addAttachment("Navigate", "text/plain", url);
         this.actions.navigate(url);
     }
 
@@ -83,5 +86,28 @@ public class LogPlaywrightDecorator implements Actions<String> {
     public void dragAndDrop(String locatorFrom, String locatorTo) {
         Allure.addAttachment("Drag and drop", "text/plain", "Drag from: " + locatorFrom + "\n" + "drop at: " + locatorTo);
         this.actions.dragAndDrop(locatorFrom, locatorTo);
+    }
+
+    @Override
+    public void reloadPage() {
+        this.actions.reloadPage();
+    }
+
+    @Override
+    public void changeElementText(String element, String text) {
+        Allure.addAttachment("Change text of element", "text/plain", "Changing the text of the element: " + element + " to: " + text);
+        this.actions.changeElementText(element, text);
+    }
+
+    @Override
+    public String getElementText(String element) {
+        Allure.addAttachment("Get text of element", "text/plain", "Getting the text of the element: " + element);
+        return this.actions.getElementText(element);
+    }
+
+    @Override
+    public List<String> getElementTexts(String element) {
+        Allure.addAttachment("Get texts of element", "text/plain", "Getting the texts of the element: " + element);
+        return this.actions.getElementTexts(element);
     }
 }

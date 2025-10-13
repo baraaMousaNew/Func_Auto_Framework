@@ -3,6 +3,8 @@ package assertions.playwright.decorator.optional;
 import assertions.Assertions;
 import com.microsoft.playwright.Locator;
 
+import java.util.List;
+
 public class HighlightPlaywrightDecorator implements Assertions<Locator> {
 
     private final Assertions<Locator> assertions;
@@ -13,13 +15,11 @@ public class HighlightPlaywrightDecorator implements Assertions<Locator> {
 
     @Override
     public void assertElementIsPresent(Locator element) {
-        element.highlight();
         this.assertions.assertElementIsPresent(element);
     }
 
     @Override
     public void assertElementNotPresent(Locator element) {
-        element.highlight();
         this.assertions.assertElementNotPresent(element);
     }
 
@@ -30,8 +30,18 @@ public class HighlightPlaywrightDecorator implements Assertions<Locator> {
     }
 
     @Override
+    public void assertElementVisibleOfOrder(Locator element, int order) {
+        element.nth(order).highlight();
+        this.assertions.assertElementVisibleOfOrder(element, order);
+    }
+
+    @Override
+    public void assertElementInvisibleOfOrder(Locator element, int order) {
+        this.assertions.assertElementInvisibleOfOrder(element, order);
+    }
+
+    @Override
     public void assertElementInvisible(Locator element) {
-        element.highlight();
         this.assertions.assertElementInvisible(element);
     }
 
@@ -93,6 +103,39 @@ public class HighlightPlaywrightDecorator implements Assertions<Locator> {
     public void assertElementValueNotEqual(Locator element, String value) {
         element.highlight();
         this.assertions.assertElementValueNotEqual(element, value);
+    }
+
+    @Override
+    public void assertPageUi(int height, int width) {
+        this.assertions.assertPageUi(height, width);
+    }
+
+    @Override
+    public void assertElementUi(Locator element, int height, int width) {
+        element.highlight();
+        this.assertions.assertElementUi(element, height, width);
+    }
+
+    @Override
+    public void assertElementStyle(Locator element, String cssProperty, String cssValue) {
+        element.highlight();
+        this.assertions.assertElementStyle(element, cssProperty, cssValue);
+    }
+
+    @Override
+    public void assertElementTextContentEqual(Locator element, String text) {
+        element.highlight();
+        this.assertions.assertElementTextContentEqual(element, text);
+    }
+
+    @Override
+    public void assertAIResponseSimilarity(String expected, String actual) {
+        this.assertions.assertAIResponseSimilarity(expected, actual);
+    }
+
+    @Override
+    public void assertAIResponseHallucination(List<String> sources, String actual) {
+        this.assertions.assertAIResponseHallucination(sources, actual);
     }
 
 }

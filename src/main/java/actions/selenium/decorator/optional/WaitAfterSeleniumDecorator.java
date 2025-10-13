@@ -2,7 +2,9 @@ package actions.selenium.decorator.optional;
 
 import actions.Actions;
 import org.openqa.selenium.WebElement;
-import synchronization.selenium.page.PageWaitContext;
+import synchronization.PageWaitContext;
+
+import java.util.List;
 
 public class WaitAfterSeleniumDecorator implements Actions<WebElement> {
 
@@ -15,13 +17,13 @@ public class WaitAfterSeleniumDecorator implements Actions<WebElement> {
     @Override
     public void navigate(String url) {
         this.actions.navigate(url);
-        PageWaitContext.getPageWait().waitPageFullyLoad();
+        new PageWaitContext().getPageWait().waitPageFullyLoad();
     }
 
     @Override
     public void click(WebElement element) {
         this.actions.click(element);
-        PageWaitContext.getPageWait().waitPageFullyLoad();
+        new PageWaitContext().getPageWait().waitPageFullyLoad();
     }
 
     @Override
@@ -32,7 +34,7 @@ public class WaitAfterSeleniumDecorator implements Actions<WebElement> {
     @Override
     public void doubleClick(WebElement element) {
         this.actions.doubleClick(element);
-        PageWaitContext.getPageWait().waitPageFullyLoad();
+        new PageWaitContext().getPageWait().waitPageFullyLoad();
     }
 
     @Override
@@ -68,12 +70,35 @@ public class WaitAfterSeleniumDecorator implements Actions<WebElement> {
     @Override
     public void switchToCurrentTab(int tabOrder) {
         this.actions.switchToCurrentTab(tabOrder);
-        PageWaitContext.getPageWait().waitPageFullyLoad();
+        new PageWaitContext().getPageWait().waitPageFullyLoad();
     }
 
     @Override
     public void dragAndDrop(WebElement locatorFrom, WebElement locatorTo) {
         this.actions.dragAndDrop(locatorFrom, locatorTo);
-        PageWaitContext.getPageWait().waitPageFullyLoad();
+        new PageWaitContext().getPageWait().waitPageFullyLoad();
     }
+
+    @Override
+    public void reloadPage() {
+        this.actions.reloadPage();
+    }
+
+    @Override
+    public void changeElementText(WebElement element, String text) {
+
+    }
+
+    @Override
+    public String getElementText(WebElement element) {
+        return "";
+    }
+
+    @Override
+    public List<String> getElementTexts(WebElement element) {
+        return List.of();
+    }
+
+
+
 }

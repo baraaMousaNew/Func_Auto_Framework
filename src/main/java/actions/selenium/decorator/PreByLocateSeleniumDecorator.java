@@ -5,6 +5,8 @@ import locators.LocatorsContext;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
+import java.util.List;
+
 public class PreByLocateSeleniumDecorator implements Actions<String> {
 
     private final Actions<By> actions;
@@ -86,4 +88,28 @@ public class PreByLocateSeleniumDecorator implements Actions<String> {
         By to = this.context.getLocatorType(locatorTo).seleniumFormat();
         this.actions.dragAndDrop(from, to);
     }
+
+    @Override
+    public void reloadPage() {
+        this.actions.reloadPage();
+    }
+
+    @Override
+    public void changeElementText(String element, String text) {
+
+    }
+
+    @Override
+    public String getElementText(String element) {
+        return "";
+    }
+
+    @Override
+    public List<String> getElementTexts(String element) {
+        return List.of();
+    }
+
+
+
+
 }

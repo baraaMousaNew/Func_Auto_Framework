@@ -6,6 +6,8 @@ import auxiliary.Colors;
 import auxiliary.StaticHelper;
 import org.openqa.selenium.WebElement;
 
+import java.util.List;
+
 public class HighlightSeleniumDecorator implements Actions<WebElement> {
 
     private final Actions<WebElement> actions;
@@ -84,4 +86,26 @@ public class HighlightSeleniumDecorator implements Actions<WebElement> {
         StaticHelper.seleniumHighlight(locatorTo, Colors.RED);
         this.actions.dragAndDrop(locatorFrom, locatorTo);
     }
+
+    @Override
+    public void reloadPage() {
+        this.actions.reloadPage();
+    }
+
+    @Override
+    public void changeElementText(WebElement element, String text) {
+
+    }
+
+    @Override
+    public String getElementText(WebElement element) {
+        return "";
+    }
+
+    @Override
+    public List<String> getElementTexts(WebElement element) {
+        return List.of();
+    }
+
+
 }

@@ -4,6 +4,8 @@ import actions.Actions;
 import com.microsoft.playwright.Locator;
 import driver.DriverManager;
 
+import java.util.List;
+
 public class LocatePlaywrightDecorator implements Actions<String> {
 
     private final Actions<Locator> actions;
@@ -82,4 +84,28 @@ public class LocatePlaywrightDecorator implements Actions<String> {
         Locator to = DriverManager.getPage().locator(locatorTo);
         this.actions.dragAndDrop(from, to);
     }
+
+    @Override
+    public void reloadPage() {
+        this.actions.reloadPage();
+    }
+
+    @Override
+    public void changeElementText(String element, String text) {
+        Locator locator = DriverManager.getPage().locator(element);
+        this.actions.changeElementText(locator, text);
+    }
+
+    @Override
+    public String getElementText(String element) {
+        Locator locator = DriverManager.getPage().locator(element);
+        return this.actions.getElementText(locator);
+    }
+
+    @Override
+    public List<String> getElementTexts(String element) {
+        Locator locator = DriverManager.getPage().locator(element);
+        return this.actions.getElementTexts(locator);
+    }
+
 }

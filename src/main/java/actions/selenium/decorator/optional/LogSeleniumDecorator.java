@@ -6,6 +6,8 @@ import io.qameta.allure.Allure;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
+import java.util.List;
+
 public class LogSeleniumDecorator implements Actions<String> {
 
     private final Actions<String> actions;
@@ -16,7 +18,8 @@ public class LogSeleniumDecorator implements Actions<String> {
 
     @Override
     public void navigate(String url) {
-        Allure.addAttachment("Navigate", "text/plain", Platform.PlatformProperties.baseUrl + url);
+//        Allure.addAttachment("Navigate", "text/plain", Platform.PlatformProperties.baseUrl + url);
+        Allure.addAttachment("Navigate", "text/plain", url);
         this.actions.navigate(url);
     }
 
@@ -85,4 +88,28 @@ public class LogSeleniumDecorator implements Actions<String> {
         Allure.addAttachment("Drag and drop", "text/plain", "Drag from: " + locatorFrom + "\n" + "drop at: " + locatorTo);
         this.actions.dragAndDrop(locatorFrom, locatorTo);
     }
+
+    @Override
+    public void reloadPage() {
+        this.actions.reloadPage();
+    }
+
+    @Override
+    public void changeElementText(String element, String text) {
+
+    }
+
+    @Override
+    public String getElementText(String element) {
+        return "";
+    }
+
+    @Override
+    public List<String> getElementTexts(String element) {
+        return List.of();
+    }
+
+
+
+
 }

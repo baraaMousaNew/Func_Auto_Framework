@@ -5,6 +5,8 @@ import locators.LocatorsContext;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
+import java.util.List;
+
 public class PreByLocateSeleniumDecorator implements Assertions<String> {
 
     private final Assertions<By> assertions;
@@ -33,6 +35,16 @@ public class PreByLocateSeleniumDecorator implements Assertions<String> {
     public void assertElementVisible(String element) {
         By byElement = this.context.getLocatorType(element).seleniumFormat();
         this.assertions.assertElementVisible(byElement);
+    }
+
+    @Override
+    public void assertElementVisibleOfOrder(String element, int order) {
+
+    }
+
+    @Override
+    public void assertElementInvisibleOfOrder(String element, int order) {
+
     }
 
     @Override
@@ -99,5 +111,35 @@ public class PreByLocateSeleniumDecorator implements Assertions<String> {
     public void assertElementValueNotEqual(String element, String value) {
         By byElement = this.context.getLocatorType(element).seleniumFormat();
         this.assertions.assertElementValueNotEqual(byElement, value);
+    }
+
+    @Override
+    public void assertPageUi(int height, int width) {
+
+    }
+
+    @Override
+    public void assertElementUi(String element, int height, int width) {
+
+    }
+
+    @Override
+    public void assertElementStyle(String element, String cssProperty, String cssValue) {
+
+    }
+
+    @Override
+    public void assertElementTextContentEqual(String element, String text) {
+
+    }
+
+    @Override
+    public void assertAIResponseSimilarity(String expected, String actual) {
+
+    }
+
+    @Override
+    public void assertAIResponseHallucination(List<String> sources, String actual) {
+
     }
 }

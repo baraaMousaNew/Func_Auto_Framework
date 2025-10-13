@@ -5,6 +5,8 @@ import auxiliary.Colors;
 import auxiliary.StaticHelper;
 import org.openqa.selenium.WebElement;
 
+import java.util.List;
+
 public class HighlightSeleniumDecorator implements Assertions<WebElement> {
 
 
@@ -29,6 +31,16 @@ public class HighlightSeleniumDecorator implements Assertions<WebElement> {
     public void assertElementVisible(WebElement element) {
         StaticHelper.seleniumHighlight(element, Colors.BLUE);
         this.assertions.assertElementVisible(element);
+    }
+
+    @Override
+    public void assertElementVisibleOfOrder(WebElement element, int order) {
+
+    }
+
+    @Override
+    public void assertElementInvisibleOfOrder(WebElement element, int order) {
+
     }
 
     @Override
@@ -94,6 +106,36 @@ public class HighlightSeleniumDecorator implements Assertions<WebElement> {
     public void assertElementValueNotEqual(WebElement element, String value) {
         StaticHelper.seleniumHighlight(element, Colors.BLUE);
         this.assertions.assertElementValueNotEqual(element, value);
+    }
+
+    @Override
+    public void assertPageUi(int height, int width) {
+
+    }
+
+    @Override
+    public void assertElementUi(WebElement element, int height, int width) {
+
+    }
+
+    @Override
+    public void assertElementStyle(WebElement element, String cssProperty, String cssValue) {
+
+    }
+
+    @Override
+    public void assertElementTextContentEqual(WebElement element, String text) {
+
+    }
+
+    @Override
+    public void assertAIResponseSimilarity(String expected, String actual) {
+
+    }
+
+    @Override
+    public void assertAIResponseHallucination(List<String> sources, String actual) {
+
     }
 
 

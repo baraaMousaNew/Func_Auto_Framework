@@ -4,6 +4,8 @@ import actions.Actions;
 import com.microsoft.playwright.Locator;
 import locators.LocatorsContext;
 
+import java.util.List;
+
 public class PreLocatePlaywrightDecorator implements Actions<String> {
 
     private final Actions<String> actions;
@@ -85,4 +87,28 @@ public class PreLocatePlaywrightDecorator implements Actions<String> {
         String locator2 = this.context.getLocatorType(locatorTo).playwrightFormat();
         this.actions.dragAndDrop(locator1, locator2);
     }
+
+    @Override
+    public void reloadPage() {
+        this.actions.reloadPage();
+    }
+
+    @Override
+    public void changeElementText(String element, String text) {
+        String locator = this.context.getLocatorType(element).playwrightFormat();
+        this.actions.changeElementText(locator, text);
+    }
+
+    @Override
+    public String getElementText(String element) {
+        String locator = this.context.getLocatorType(element).playwrightFormat();
+        return this.actions.getElementText(locator);
+    }
+
+    @Override
+    public List<String> getElementTexts(String element) {
+        String locator = this.context.getLocatorType(element).playwrightFormat();
+        return this.actions.getElementTexts(locator);
+    }
+
 }

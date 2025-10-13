@@ -1,5 +1,7 @@
 package actions;
 
+import java.util.List;
+
 public interface Actions <T>{
 
     void navigate(String url);
@@ -25,5 +27,13 @@ public interface Actions <T>{
     void switchToCurrentTab(int tabOrder);
 
     void dragAndDrop(T locatorFrom, T locatorTo);
+
+    void reloadPage();
+
+    void changeElementText(T element, String text);
+
+    String getElementText(T element);
+
+    List<String> getElementTexts(T element);
 
 }

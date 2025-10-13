@@ -1,11 +1,13 @@
 package locators.centralized;
 
+import org.testng.Assert;
 import org.yaml.snakeyaml.Yaml;
 
 import java.io.BufferedInputStream;
 import java.io.InputStream;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class CentralizedLocators {
@@ -33,7 +35,7 @@ public class CentralizedLocators {
         if(locators.isEmpty()){
             Yaml yaml = new Yaml();
             InputStream inputStream = this.getClass().getClassLoader().
-                    getResourceAsStream("locators/locators.yaml");
+                    getResourceAsStream("locators/locators_file.yml");
             Map<String,String> values = yaml.load(inputStream);
             locators.putAll(values);
         }
@@ -43,7 +45,11 @@ public class CentralizedLocators {
         if(locators.isEmpty()){
             initialize();
         }
-        return locators.get(key);
+        String locator_value = locators.get(key);
+        if(Objects.isNull(locator_value)){
+            Assert.fail("Locator is not found in YAML file: " + key);
+        }
+        return locator_value;
     }
 
 }

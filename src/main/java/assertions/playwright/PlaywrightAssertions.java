@@ -1,8 +1,15 @@
 package assertions.playwright;
 
+import ai_supplementary.ChatbotResponseHallucinationValidator;
+import ai_supplementary.ChatbotResponseSimilarityValidator;
 import assertions.Assertions;
 import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.Page;
+import driver.DriverManager;
 import org.testng.Assert;
+import screenshots.ScreenshotContext;
+
+import java.util.List;
 
 public class PlaywrightAssertions implements Assertions<Locator> {
 
@@ -60,6 +67,40 @@ public class PlaywrightAssertions implements Assertions<Locator> {
     }
 
     @Override
+    public void assertElementVisibleOfOrder(Locator element, int order) {
+        boolean isInViewport = (boolean) element.nth(order).evaluate(
+                "el => {" +
+                        "  const rect = el.getBoundingClientRect();" +
+                        "  return (" +
+                        "    rect.top >= 0 &&" +
+                        "    rect.left >= 0 &&" +
+                        "    rect.bottom <= window.innerHeight &&" +
+                        "    rect.right <= window.innerWidth" +
+                        "  );" +
+                        "}"
+        );
+        Assert.assertTrue(isInViewport);
+//        Assert.assertTrue(element.nth(order).isVisible());
+    }
+
+    @Override
+    public void assertElementInvisibleOfOrder(Locator element, int order) {
+        boolean isInViewport = (boolean) element.nth(order).evaluate(
+                "el => {" +
+                        "  const rect = el.getBoundingClientRect();" +
+                        "  return (" +
+                        "    rect.top >= 0 &&" +
+                        "    rect.left >= 0 &&" +
+                        "    rect.bottom <= window.innerHeight &&" +
+                        "    rect.right <= window.innerWidth" +
+                        "  );" +
+                        "}"
+        );
+        Assert.assertFalse(isInViewport);
+//        Assert.assertFalse(element.nth(order).isVisible());
+    }
+
+    @Override
     public void assertElementInvisible(Locator element) {
         Assert.assertFalse(element.isVisible());
     }
@@ -112,5 +153,54 @@ public class PlaywrightAssertions implements Assertions<Locator> {
     @Override
     public void assertElementValueNotEqual(Locator element, String value) {
         Assert.assertEquals(element.inputValue(), value);
+    }
+
+    @Override
+    public void assertPageUi(int height, int width) {
+        Page page = DriverManager.getPage();
+        String pageTitle = page.title();
+        String filename = String.format("%s-%dx%d.png",
+                pageTitle,
+                width,
+                height
+        );
+        boolean match = new ScreenshotContext(filename).execute();
+        Assert.assertTrue(match);
+    }
+
+    @Override
+    public void assertElementUi(Locator element, int height, int width) {
+        String filename = String.format("%s-%dx%d.png",
+                element.toString(),
+                width,
+                height
+        );
+        boolean match = new ScreenshotContext(filename).executeForElement(element);
+        Assert.assertTrue(match);
+    }
+
+    @Override
+    public void assertElementStyle(Locator element, String cssProperty, String cssValue) {
+        String elementStyle = (String) element.evaluate("el => window.getComputedStyle(el)." + cssProperty);
+        Assert.assertEquals(elementStyle, cssValue);
+    }
+
+    @Override
+    public void assertElementTextContentEqual(Locator element, String text) {
+        Assert.assertEquals(element.textContent(), text);
+    }
+
+    @Override
+    public void assertAIResponseSimilarity(String expected, String actual) {
+        ChatbotResponseSimilarityValidator validator = new ChatbotResponseSimilarityValidator();
+        ChatbotResponseSimilarityValidator.ValidationResult result = validator.validate(expected, String.join(" ", actual));
+        Assert.assertTrue(result.isPassed());
+    }
+
+    @Override
+    public void assertAIResponseHallucination(List<String> sources, String actual) {
+        ChatbotResponseHallucinationValidator detector = new ChatbotResponseHallucinationValidator();
+        boolean result = detector.detectHallucination(actual, sources);
+        Assert.assertFalse(result);
     }
 }

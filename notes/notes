@@ -43,3 +43,7 @@ Call log:
 	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
 
 
+To run the bash file on windows, the git is required "Git Bash".
+-- & "C:/Program Files/Git/bin/bash.exe"  C:/Users/DELL/Documents/Func_Auto_Framework/Run_local.bash
+
+Allure report is generated under target/site/allure-maven-plugin/index.html

@@ -5,6 +5,8 @@ import driver.DriverManager;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
+import java.util.List;
+
 public class LocateSeleniumDecorator implements Actions<By> {
 
     private final Actions<WebElement> actions;
@@ -83,4 +85,28 @@ public class LocateSeleniumDecorator implements Actions<By> {
         WebElement to = DriverManager.getDriver().findElement(locatorTo);
         this.actions.dragAndDrop(from, to);
     }
+
+    @Override
+    public void reloadPage() {
+        this.actions.reloadPage();
+    }
+
+    @Override
+    public void changeElementText(By element, String text) {
+
+    }
+
+    @Override
+    public String getElementText(By element) {
+        return "";
+    }
+
+    @Override
+    public List<String> getElementTexts(By element) {
+        return List.of();
+    }
+
+
+
+
 }

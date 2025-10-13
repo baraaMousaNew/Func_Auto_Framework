@@ -6,6 +6,8 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 
+import java.util.List;
+
 public class LocateSeleniumDecorator implements Assertions<By> {
 
     private final Assertions<WebElement> assertions;
@@ -36,6 +38,16 @@ public class LocateSeleniumDecorator implements Assertions<By> {
     public void assertElementVisible(By element) {
         WebElement webElement = DriverManager.getDriver().findElement(element);
         this.assertions.assertElementVisible(webElement);
+    }
+
+    @Override
+    public void assertElementVisibleOfOrder(By element, int order) {
+
+    }
+
+    @Override
+    public void assertElementInvisibleOfOrder(By element, int order) {
+
     }
 
     @Override
@@ -102,6 +114,36 @@ public class LocateSeleniumDecorator implements Assertions<By> {
     public void assertElementValueNotEqual(By element, String value) {
         WebElement webElement = DriverManager.getDriver().findElement(element);
         this.assertions.assertElementValueNotEqual(webElement, value);
+    }
+
+    @Override
+    public void assertPageUi(int height, int width) {
+
+    }
+
+    @Override
+    public void assertElementUi(By element, int height, int width) {
+
+    }
+
+    @Override
+    public void assertElementStyle(By element, String cssProperty, String cssValue) {
+
+    }
+
+    @Override
+    public void assertElementTextContentEqual(By element, String text) {
+
+    }
+
+    @Override
+    public void assertAIResponseSimilarity(String expected, String actual) {
+
+    }
+
+    @Override
+    public void assertAIResponseHallucination(List<String> sources, String actual) {
+
     }
 
 

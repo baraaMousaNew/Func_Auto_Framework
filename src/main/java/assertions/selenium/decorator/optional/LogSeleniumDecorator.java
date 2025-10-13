@@ -5,6 +5,8 @@ import io.qameta.allure.Allure;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
+import java.util.List;
+
 public class LogSeleniumDecorator implements Assertions<String> {
 
     private final Assertions<String> assertions;
@@ -29,6 +31,16 @@ public class LogSeleniumDecorator implements Assertions<String> {
     public void assertElementVisible(String element) {
         Allure.addAttachment("Assert Element is Visible", "text/plain", "Element: " + element.toString());
         this.assertions.assertElementVisible(element);
+    }
+
+    @Override
+    public void assertElementVisibleOfOrder(String element, int order) {
+
+    }
+
+    @Override
+    public void assertElementInvisibleOfOrder(String element, int order) {
+
     }
 
     @Override
@@ -95,6 +107,36 @@ public class LogSeleniumDecorator implements Assertions<String> {
     public void assertElementValueNotEqual(String element, String value) {
         Allure.addAttachment("Assert Element Value Equal Not Equal", "text/plain", "Element: " + element.toString() + "\nValue: " + value);
         this.assertions.assertElementValueNotEqual(element, value);
+    }
+
+    @Override
+    public void assertPageUi(int height, int width) {
+
+    }
+
+    @Override
+    public void assertElementUi(String element, int height, int width) {
+
+    }
+
+    @Override
+    public void assertElementStyle(String element, String cssProperty, String cssValue) {
+
+    }
+
+    @Override
+    public void assertElementTextContentEqual(String element, String text) {
+
+    }
+
+    @Override
+    public void assertAIResponseSimilarity(String expected, String actual) {
+
+    }
+
+    @Override
+    public void assertAIResponseHallucination(List<String> sources, String actual) {
+
     }
 
 

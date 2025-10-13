@@ -2,7 +2,11 @@ package assertions.playwright.decorator;
 
 import assertions.Assertions;
 import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.Page;
+import driver.DriverCollection;
 import driver.DriverManager;
+
+import java.util.List;
 
 public class LocatePlaywrightDecorator implements Assertions<String> {
 
@@ -28,6 +32,18 @@ public class LocatePlaywrightDecorator implements Assertions<String> {
     public void assertElementVisible(String element) {
         Locator locator = DriverManager.getPage().locator(element);
         this.assertions.assertElementVisible(locator);
+    }
+
+    @Override
+    public void assertElementVisibleOfOrder(String element, int order) {
+        Locator locator = DriverManager.getPage().locator(element);
+        this.assertions.assertElementVisibleOfOrder(locator, order);
+    }
+
+    @Override
+    public void assertElementInvisibleOfOrder(String element, int order) {
+        Locator locator = DriverManager.getPage().locator(element);
+        this.assertions.assertElementInvisibleOfOrder(locator, order);
     }
 
     @Override
@@ -94,6 +110,41 @@ public class LocatePlaywrightDecorator implements Assertions<String> {
     public void assertElementValueNotEqual(String element, String value) {
         Locator locator = DriverManager.getPage().locator(element);
         this.assertions.assertElementValueNotEqual(locator, value);
+    }
+
+    @Override
+    public void assertPageUi(int height, int width) {
+        Page page = DriverManager.getPage();
+        page.waitForTimeout(3000);
+        this.assertions.assertPageUi(height, width);
+    }
+
+    @Override
+    public void assertElementUi(String element, int height, int width) {
+        Locator locator = DriverManager.getPage().locator(element);
+        this.assertions.assertElementUi(locator, height, width);
+    }
+
+    @Override
+    public void assertElementStyle(String element, String cssProperty, String cssValue) {
+        Locator locator = DriverManager.getPage().locator(element);
+        this.assertions.assertElementStyle(locator, cssProperty, cssValue);
+    }
+
+    @Override
+    public void assertElementTextContentEqual(String element, String text) {
+        Locator locator = DriverManager.getPage().locator(element);
+        this.assertions.assertElementTextContentEqual(locator, text);
+    }
+
+    @Override
+    public void assertAIResponseSimilarity(String expected, String actual) {
+        this.assertions.assertAIResponseSimilarity(expected, actual);
+    }
+
+    @Override
+    public void assertAIResponseHallucination(List<String> sources, String actual) {
+        this.assertions.assertAIResponseHallucination(sources, actual);
     }
 
 

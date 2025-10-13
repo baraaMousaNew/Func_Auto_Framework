@@ -3,6 +3,8 @@ package assertions.playwright.decorator.optional;
 import assertions.Assertions;
 import io.qameta.allure.Allure;
 
+import java.util.List;
+
 public class LogPlaywrightDecorator implements Assertions<String> {
 
     private final Assertions<String> assertions;
@@ -27,6 +29,18 @@ public class LogPlaywrightDecorator implements Assertions<String> {
     public void assertElementVisible(String element) {
         Allure.addAttachment("Assert Element is Visible", "text/plain", "Element: " + element);
         this.assertions.assertElementVisible(element);
+    }
+
+    @Override
+    public void assertElementVisibleOfOrder(String element, int order) {
+        Allure.addAttachment("Assert Element of order is Visible", "text/plain", "Element: " + element + "\nOrder: " + order);
+        this.assertions.assertElementVisibleOfOrder(element, order);
+    }
+
+    @Override
+    public void assertElementInvisibleOfOrder(String element, int order) {
+        Allure.addAttachment("Assert Element of order is Invisible", "text/plain", "Element: " + element + "\nOrder: " + order);
+        this.assertions.assertElementInvisibleOfOrder(element, order);
     }
 
     @Override
@@ -93,6 +107,42 @@ public class LogPlaywrightDecorator implements Assertions<String> {
     public void assertElementValueNotEqual(String element, String value) {
         Allure.addAttachment("Assert Element Value Equal Not Equal", "text/plain", "Element: " + element + "\nValue: " + value);
         this.assertions.assertElementValueNotEqual(element, value);
+    }
+
+    @Override
+    public void assertPageUi(int height, int width) {
+        Allure.addAttachment("Assert Page Screenshot Match Baseline", "text/plain", "Asserting the screenshot of the page matches the baseline");
+        this.assertions.assertPageUi(height, width);
+    }
+
+    @Override
+    public void assertElementUi(String element, int height, int width) {
+        Allure.addAttachment("Assert Element Screenshot Match Baseline", "text/plain", "Asserting the screenshot of the element matches the baseline");
+        this.assertions.assertElementUi(element, height, width);
+    }
+
+    @Override
+    public void assertElementStyle(String element, String cssProperty, String cssValue) {
+        Allure.addAttachment("Assert Element Style", "text/plain", "Assert element: " + element + " has css property: " + cssProperty + " and css value: " + cssValue);
+        this.assertions.assertElementStyle(element, cssProperty, cssValue);
+    }
+
+    @Override
+    public void assertElementTextContentEqual(String element, String text) {
+        Allure.addAttachment("Assert Element Text Content Value", "text/plain", "Element: " + element + "\nText content value: " + text);
+        this.assertions.assertElementTextContentEqual(element, text);
+    }
+
+    @Override
+    public void assertAIResponseSimilarity(String expected, String actual) {
+        Allure.addAttachment("Assert AI response similarity", "text/plain", "Actual response: " + actual + "\nExpected response: " + expected);
+        this.assertions.assertAIResponseSimilarity(expected, actual);
+    }
+
+    @Override
+    public void assertAIResponseHallucination(List<String> sources, String actual) {
+        Allure.addAttachment("Assert AI response Hallucination", "text/plain", "Actual response: " + actual + "\nResources: " + String.join(" ", sources));
+        this.assertions.assertAIResponseHallucination(sources, actual);
     }
 
 

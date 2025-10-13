@@ -4,6 +4,8 @@ import assertions.Assertions;
 import auxiliary.StaticHelper;
 import org.openqa.selenium.WebElement;
 
+import java.util.List;
+
 public class LowlightSeleniumDecorator implements Assertions<WebElement> {
 
     private final Assertions<WebElement> assertions;
@@ -28,6 +30,16 @@ public class LowlightSeleniumDecorator implements Assertions<WebElement> {
     public void assertElementVisible(WebElement element) {
         this.assertions.assertElementVisible(element);
         StaticHelper.seleniumLowlight(element);
+    }
+
+    @Override
+    public void assertElementVisibleOfOrder(WebElement element, int order) {
+
+    }
+
+    @Override
+    public void assertElementInvisibleOfOrder(WebElement element, int order) {
+
     }
 
     @Override
@@ -94,6 +106,36 @@ public class LowlightSeleniumDecorator implements Assertions<WebElement> {
     public void assertElementValueNotEqual(WebElement element, String value) {
         this.assertions.assertElementValueNotEqual(element, value);
         StaticHelper.seleniumLowlight(element);
+    }
+
+    @Override
+    public void assertPageUi(int height, int width) {
+
+    }
+
+    @Override
+    public void assertElementUi(WebElement element, int height, int width) {
+
+    }
+
+    @Override
+    public void assertElementStyle(WebElement element, String cssProperty, String cssValue) {
+
+    }
+
+    @Override
+    public void assertElementTextContentEqual(WebElement element, String text) {
+
+    }
+
+    @Override
+    public void assertAIResponseSimilarity(String expected, String actual) {
+
+    }
+
+    @Override
+    public void assertAIResponseHallucination(List<String> sources, String actual) {
+
     }
 
 

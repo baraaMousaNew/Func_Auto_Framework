@@ -15,10 +15,12 @@ import driver.browser_options.selenium.lambda.SeleniumFirefoxLambdaOptions;
 import driver.enums.AutomationToolsEnum;
 import driver.enums.RemoteEnvironmentsEnum;
 import driver.enums.WebBrowsersEnum;
-import driver.factories.PlaywrightWebDriverFactory;
-import driver.factories.SeleniumWebDriverFactory;
+import driver.factories.api.RestAssuredFactory;
+import driver.factories.web.PlaywrightWebDriverFactory;
+import driver.factories.web.SeleniumWebDriverFactory;
 import driver.traffic.PlaywrightCaptureTraffic;
 import driver.traffic.SeleniumCaptureTraffic;
+import io.restassured.specification.RequestSpecification;
 import org.assertj.core.api.SoftAssertions;
 import org.json.simple.JSONObject;
 import org.openqa.selenium.WebDriver;
@@ -106,6 +108,10 @@ public class DriverManager {
             driverCollection.setThreadVariables(new HashMap<>());
             driverCollection.setTool(AutomationToolsEnum.PLAYWRIGHT);
             drivers.set(driverCollection);
+        } else if (tool == AutomationToolsEnum.REST_ASSURED) {
+            driverCollection.setRequestSpecification(new RestAssuredFactory().createRestAssured().initiate());
+            driverCollection.setTool(AutomationToolsEnum.REST_ASSURED);
+            drivers.set(driverCollection);
         } else {
             throw new RuntimeException("Unsupported tool: " + tool.toString());
         }
@@ -161,8 +167,12 @@ public class DriverManager {
         return drivers.get().getApis();
     }
 
-    public static void setPage(Page page){
+    public static void setPage(Page page) {
         drivers.get().setPage(page);
+    }
+
+    public static RequestSpecification getRestAssured(){
+        return drivers.get().getRequestSpecification();
     }
 
 }

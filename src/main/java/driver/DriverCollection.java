@@ -5,6 +5,7 @@ import com.microsoft.playwright.Page;
 import driver.enums.AutomationToolsEnum;
 import driver.traffic.PlaywrightCaptureTraffic;
 import driver.traffic.SeleniumCaptureTraffic;
+import io.restassured.specification.RequestSpecification;
 import org.assertj.core.api.SoftAssertions;
 import org.json.simple.JSONObject;
 import org.openqa.selenium.WebDriver;
@@ -19,6 +20,7 @@ public class DriverCollection {
     private WebDriver webDriver;
     private Page page;
     private BrowserContext context;
+    private RequestSpecification requestSpecification;
     private SoftAssertions softAssertions;
     private Map<String, String> threadVariables;
     private AutomationToolsEnum tool;
@@ -88,5 +90,13 @@ public class DriverCollection {
 
     public void setApis(ArrayList<String> apis) {
         this.apis = apis;
+    }
+
+    public RequestSpecification getRequestSpecification() {
+        return requestSpecification;
+    }
+
+    public void setRequestSpecification(RequestSpecification requestSpecification) {
+        this.requestSpecification = requestSpecification;
     }
 }

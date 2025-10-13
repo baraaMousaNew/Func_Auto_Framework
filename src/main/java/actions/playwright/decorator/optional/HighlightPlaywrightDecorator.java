@@ -3,6 +3,8 @@ package actions.playwright.decorator.optional;
 import actions.Actions;
 import com.microsoft.playwright.Locator;
 
+import java.util.List;
+
 public class HighlightPlaywrightDecorator implements Actions<Locator> {
 
     private final Actions<Locator> actions;
@@ -81,4 +83,28 @@ public class HighlightPlaywrightDecorator implements Actions<Locator> {
         locatorTo.highlight();
         this.actions.dragAndDrop(locatorFrom, locatorTo);
     }
+
+    @Override
+    public void reloadPage() {
+        this.actions.reloadPage();
+    }
+
+    @Override
+    public void changeElementText(Locator element, String text) {
+        element.highlight();
+        this.actions.changeElementText(element, text);
+    }
+
+    @Override
+    public String getElementText(Locator element) {
+        element.highlight();
+        return this.actions.getElementText(element);
+    }
+
+    @Override
+    public List<String> getElementTexts(Locator element) {
+        element.highlight();
+        return this.actions.getElementTexts(element);
+    }
+
 }

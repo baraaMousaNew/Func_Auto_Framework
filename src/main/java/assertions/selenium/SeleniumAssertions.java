@@ -8,6 +8,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.Select;
 import org.testng.Assert;
 
+import java.util.List;
 import java.util.Objects;
 
 public class SeleniumAssertions implements Assertions<WebElement> {
@@ -26,6 +27,16 @@ public class SeleniumAssertions implements Assertions<WebElement> {
     @Override
     public void assertElementVisible(WebElement element) {
         Assert.assertTrue(element.isDisplayed());
+    }
+
+    @Override
+    public void assertElementVisibleOfOrder(WebElement element, int order) {
+
+    }
+
+    @Override
+    public void assertElementInvisibleOfOrder(WebElement element, int order) {
+
     }
 
     @Override
@@ -89,6 +100,36 @@ public class SeleniumAssertions implements Assertions<WebElement> {
         JavascriptExecutor js = (JavascriptExecutor) DriverManager.getDriver();
         String fieldValue = (String) js.executeScript("return arguments[0].value;", element);
         Assert.assertNotEquals(fieldValue, value);
+    }
+
+    @Override
+    public void assertPageUi(int height, int width) {
+
+    }
+
+    @Override
+    public void assertElementUi(WebElement element, int height, int width) {
+
+    }
+
+    @Override
+    public void assertElementStyle(WebElement element, String cssProperty, String cssValue) {
+
+    }
+
+    @Override
+    public void assertElementTextContentEqual(WebElement element, String text) {
+
+    }
+
+    @Override
+    public void assertAIResponseSimilarity(String expected, String actual) {
+
+    }
+
+    @Override
+    public void assertAIResponseHallucination(List<String> sources, String actual) {
+
     }
 
 

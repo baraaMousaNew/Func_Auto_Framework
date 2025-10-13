@@ -1,5 +1,7 @@
 package assertions;
 
+import java.util.List;
+
 public interface Assertions<T> {
 
     void assertElementIsPresent(T element);
@@ -7,6 +9,10 @@ public interface Assertions<T> {
     void assertElementNotPresent(T element);
 
     void assertElementVisible(T element);
+
+    void assertElementVisibleOfOrder(T element, int order);
+
+    void assertElementInvisibleOfOrder(T element, int order);
 
     void assertElementInvisible(T element);
 
@@ -29,4 +35,16 @@ public interface Assertions<T> {
     void assertElementValueEqual(T element, String value);
 
     void assertElementValueNotEqual(T element, String value);
+
+    void assertPageUi(int height, int width);
+
+    void assertElementUi(T element, int height, int width);
+
+    void assertElementStyle(T element, String cssProperty, String cssValue);
+
+    void assertElementTextContentEqual(T element, String text);
+
+    void assertAIResponseSimilarity(String expected, String actual);
+
+    void assertAIResponseHallucination(List<String> sources, String actual);
 }
