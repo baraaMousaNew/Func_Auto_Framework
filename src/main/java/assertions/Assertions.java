@@ -44,7 +44,7 @@ public interface Assertions<T> {
 
     void assertElementTextContentEqual(T element, String text);
 
-    void assertAIResponseSimilarity(String expected, String actual);
+    String assertAIResponseSimilarity(String expected, String actual);
 
-    void assertAIResponseHallucination(List<String> sources, String actual);
+    String assertAIResponseHallucination(List<String> sources, String actual);
 }

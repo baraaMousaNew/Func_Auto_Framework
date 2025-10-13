@@ -123,13 +123,13 @@ public class SeleniumAssertions implements Assertions<WebElement> {
     }
 
     @Override
-    public void assertAIResponseSimilarity(String expected, String actual) {
-
+    public String assertAIResponseSimilarity(String expected, String actual) {
+        return null;
     }
 
     @Override
-    public void assertAIResponseHallucination(List<String> sources, String actual) {
-
+    public String assertAIResponseHallucination(List<String> sources, String actual) {
+        return null;
     }
 
 

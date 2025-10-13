@@ -191,16 +191,19 @@ public class PlaywrightAssertions implements Assertions<Locator> {
     }
 
     @Override
-    public void assertAIResponseSimilarity(String expected, String actual) {
+    public String assertAIResponseSimilarity(String expected, String actual) {
         ChatbotResponseSimilarityValidator validator = new ChatbotResponseSimilarityValidator();
         ChatbotResponseSimilarityValidator.ValidationResult result = validator.validate(expected, String.join(" ", actual));
-        Assert.assertTrue(result.isPassed());
+        Assert.assertTrue(result.isPassed(), result.getFeedback());
+        return result.getFeedback();
     }
 
     @Override
-    public void assertAIResponseHallucination(List<String> sources, String actual) {
+    public String assertAIResponseHallucination(List<String> sources, String actual) {
         ChatbotResponseHallucinationValidator detector = new ChatbotResponseHallucinationValidator();
-        boolean result = detector.detectHallucination(actual, sources);
-        Assert.assertFalse(result);
+//        boolean result = detector.detectHallucination(actual, sources);
+        ChatbotResponseHallucinationValidator.HallucinationResult result = detector.detect(actual, sources);
+        Assert.assertFalse(result.isHighRisk(), result.getDetailedReport());
+        return result.getDetailedReport();
     }
 }

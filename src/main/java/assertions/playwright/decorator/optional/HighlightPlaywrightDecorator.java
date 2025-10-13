@@ -129,13 +129,13 @@ public class HighlightPlaywrightDecorator implements Assertions<Locator> {
     }
 
     @Override
-    public void assertAIResponseSimilarity(String expected, String actual) {
-        this.assertions.assertAIResponseSimilarity(expected, actual);
+    public String assertAIResponseSimilarity(String expected, String actual) {
+        return this.assertions.assertAIResponseSimilarity(expected, actual);
     }
 
     @Override
-    public void assertAIResponseHallucination(List<String> sources, String actual) {
-        this.assertions.assertAIResponseHallucination(sources, actual);
+    public String assertAIResponseHallucination(List<String> sources, String actual) {
+        return this.assertions.assertAIResponseHallucination(sources, actual);
     }
 
 }
