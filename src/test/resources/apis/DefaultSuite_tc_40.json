@@ -1,8 +1,0 @@
-{
-  "Requests": [
-    "GET:https:\/\/nbulabe.dev.cntxt.tools\/api\/v1\/credits",
-    "GET:https:\/\/nbulabe.dev.cntxt.tools\/api\/v1\/credits\/total-unapproved",
-    "GET:https:\/\/nbulabe.dev.cntxt.tools\/api\/v1\/credits",
-    "POST:https:\/\/nbulabe.dev.cntxt.tools\/auth\/login"
-  ]
-}

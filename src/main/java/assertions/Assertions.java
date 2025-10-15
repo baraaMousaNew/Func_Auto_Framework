@@ -46,5 +46,7 @@ public interface Assertions<T> {
 
     String assertAIResponseSimilarity(String expected, String actual);
 
+    String assertAIResponseSimilarityAR(String expected, String actual);
+
     String assertAIResponseHallucination(List<String> sources, String actual);
 }

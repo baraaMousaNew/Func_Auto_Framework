@@ -22,24 +22,6 @@ import java.util.Objects;
 
 public class TestListener implements ITestListener, ISuiteListener {
 
-//    public static final AutomationToolsEnum tool = getTool();
-
-    private static AutomationToolsEnum getTool(ITestResult result){
-        TestTool tool = null;
-        AutomationToolsEnum automationTool = null;
-        try{
-            tool = result.getMethod().getConstructorOrMethod().getMethod().getAnnotation(TestTool.class);
-        }catch (Exception e){
-            throw new RuntimeException("Error extracting the TestTool Tag from Test Method: " + e);
-        }
-        if(Objects.isNull(tool)){
-            automationTool = AutomationToolsEnum.valueOfLabel(Platform.PlatformProperties.tool);
-        }else{
-            automationTool = tool.name();
-        }
-        return automationTool;
-    }
-
     @Override
     public void onStart(ISuite suite) {
         boolean remote = Platform.PlatformProperties.remote;
@@ -55,11 +37,6 @@ public class TestListener implements ITestListener, ISuiteListener {
                 throw new UnsupportedOperationException("Local browsers list doesn't support the selected browser: " + selectedBrowser);
             }
         }
-        if(Platform.PlatformProperties.captureTraffic &&
-                !Platform.PlatformProperties.browser.equalsIgnoreCase(WebBrowsersEnum.CHROME.label)
-        && !Platform.PlatformProperties.remote){
-            throw new UnsupportedOperationException("Capture Traffic can only work with chrome driver and for local runs");
-        }
     }
 
     @Override
@@ -74,14 +51,12 @@ public class TestListener implements ITestListener, ISuiteListener {
 
     @Override
     public void onTestFailedWithTimeout(ITestResult result) {
-        AutomationToolsEnum tool = getTool(result);
-        DriverManager.killDriver(tool);
+        DriverManager.killDriver();
     }
 
     @Override
     public void onTestFailedButWithinSuccessPercentage(ITestResult result) {
-        AutomationToolsEnum tool = getTool(result);
-        DriverManager.killDriver(tool);
+        DriverManager.killDriver();
     }
 
     @Override
@@ -93,67 +68,21 @@ public class TestListener implements ITestListener, ISuiteListener {
     public void onTestFailure(ITestResult result) {
         byte [] screenshot = new ReportCustomContext().getReportCustom().takeFullPageScreenshot();
         Allure.addAttachment("Test Failure Screenshot", new ByteArrayInputStream(screenshot));
-//        ITestListener.super.onTestFailure(result);
-        AutomationToolsEnum tool = getTool(result);
-        DriverManager.killDriver(tool);
+        DriverManager.killDriver();
     }
 
     @Override
     public void onTestSuccess(ITestResult result) {
-        AutomationToolsEnum tool = getTool(result);
-        DriverManager.logRequests(result.getTestClass().getName()+ "_" +
-                result.getMethod().getMethodName());
-        DriverManager.killDriver(tool);
+        DriverManager.killDriver();
     }
 
     @Override
     public void onTestStart(ITestResult result) {
-        if(Platform.PlatformProperties.changeDriven){
-            if(skipOrRun(result.getTestClass().getName()+ "_" +
-                    result.getMethod().getMethodName())){
-                AutomationToolsEnum tool = getTool(result);
-                DriverManager.setDriver(tool);
-            }else {
-                throw new SkipException("Test case is skipped due to change driven");
-            }
-        }else {
-            AutomationToolsEnum tool = getTool(result);
-            DriverManager.setDriver(tool);
-        }
-
+        DriverManager.setDriver();
     }
 
     @Override
     public void onFinish(ISuite suite) {
         ISuiteListener.super.onFinish(suite);
-    }
-
-    private boolean skipOrRun(String testCase){
-        FileReader fileReader;
-        JSONObject testJSONObject;
-        JSONObject impactedJSONObject;
-        JSONParser parser = new JSONParser();
-        try{
-            fileReader = new FileReader("src/test/resources/apis/" + testCase + ".json");
-            Object testObject = parser.parse(fileReader);
-            testJSONObject = (JSONObject) testObject;
-        }catch (IOException | ParseException e) {
-            throw new RuntimeException("Error loading apis file of test case: " + testCase + ".\nError: " + e);
-        }
-        try{
-            fileReader = new FileReader("src/test/resources/impacted_area/impacted_apis.json");
-            Object impactedObject = parser.parse(fileReader);
-            impactedJSONObject = (JSONObject) impactedObject;
-        }catch (IOException| ParseException e){
-            throw new RuntimeException("Error loading file of impacted apis. \nError: " + e);
-        }
-        JSONArray caseApis = (JSONArray) testJSONObject.get("Requests");
-        JSONArray impactedApis = ((JSONArray)impactedJSONObject.get("Requests"));
-        for (Object impactedApi : impactedApis) {
-            if (caseApis.contains(impactedApi)) {
-                return true;
-            }
-        }
-        return false;
     }
 }

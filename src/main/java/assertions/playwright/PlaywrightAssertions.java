@@ -1,10 +1,12 @@
 package assertions.playwright;
 
 import ai_supplementary.ChatbotResponseHallucinationValidator;
-import ai_supplementary.ChatbotResponseSimilarityValidator;
+import ai_supplementary.ChatbotResponseSimilarityValidatorApache;
 import assertions.Assertions;
+import auxiliary.Supplements;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import config_resources.config.Platform;
 import driver.DriverManager;
 import org.testng.Assert;
 import screenshots.ScreenshotContext;
@@ -171,7 +173,7 @@ public class PlaywrightAssertions implements Assertions<Locator> {
     @Override
     public void assertElementUi(Locator element, int height, int width) {
         String filename = String.format("%s-%dx%d.png",
-                element.toString(),
+                Supplements.convertLocatorToCleanString(element.toString()),
                 width,
                 height
         );
@@ -192,10 +194,18 @@ public class PlaywrightAssertions implements Assertions<Locator> {
 
     @Override
     public String assertAIResponseSimilarity(String expected, String actual) {
-        ChatbotResponseSimilarityValidator validator = new ChatbotResponseSimilarityValidator();
-        ChatbotResponseSimilarityValidator.ValidationResult result = validator.validate(expected, String.join(" ", actual));
-        Assert.assertTrue(result.isPassed(), result.getFeedback());
-        return result.getFeedback();
+        ChatbotResponseSimilarityValidatorApache validator = new ChatbotResponseSimilarityValidatorApache();
+        double similarity = validator.calculateENSimilarity(expected, actual);
+        Assert.assertTrue(similarity > Platform.PlatformProperties.aiSimilarityThreshold, "Similarity is less than threshold: " + Platform.PlatformProperties.aiSimilarityThreshold + "\nActual:" + similarity);
+        return "Similarity is: " + similarity + " and above threshold: " + Platform.PlatformProperties.aiSimilarityThreshold;
+    }
+
+    @Override
+    public String assertAIResponseSimilarityAR(String expected, String actual) {
+        ChatbotResponseSimilarityValidatorApache validator = new ChatbotResponseSimilarityValidatorApache();
+        double similarity = validator.calculateARSimilarity(expected, actual);
+        Assert.assertTrue(similarity > Platform.PlatformProperties.aiSimilarityThreshold, "Similarity is less than threshold: " + Platform.PlatformProperties.aiSimilarityThreshold + "\nActual:" + similarity);
+        return "Similarity is: " + similarity + " and above threshold: " + Platform.PlatformProperties.aiSimilarityThreshold;
     }
 
     @Override

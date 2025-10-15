@@ -122,6 +122,11 @@ public class WaitPlaywrightDecorator implements Assertions<Locator> {
     }
 
     @Override
+    public String assertAIResponseSimilarityAR(String expected, String actual) {
+        return this.assertions.assertAIResponseSimilarityAR(expected, actual);
+    }
+
+    @Override
     public String assertAIResponseHallucination(List<String> sources, String actual) {
         return this.assertions.assertAIResponseHallucination(sources, actual);
     }

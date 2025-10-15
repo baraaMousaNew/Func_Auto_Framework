@@ -17,13 +17,7 @@ public class ScreenshotContext<T> {
 
     public ScreenshotContext(String screenshotPath){
         this.screenshotPath = screenshotPath;
-        if(Objects.equals(DriverManager.getTool(), AutomationToolsEnum.SELENIUM)){
-            screenshots = new SeleniumScreenshots();
-        } else if (Objects.equals(DriverManager.getTool(), AutomationToolsEnum.PLAYWRIGHT)) {
-            screenshots = new PlaywrightScreenshots();
-        }else{
-            throw new UnsupportedOperationException("Unsupported tool value in platform property file");
-        }
+        screenshots = new PlaywrightScreenshots();
     }
 
     public boolean execute(){

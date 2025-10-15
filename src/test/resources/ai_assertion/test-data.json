@@ -9,7 +9,7 @@
       "language": "en",
       "test_type": "similarity_check",
       "query": "when was UAE established? answer briefly",
-      "reference_response": "The UAE was established on December 2, 1971"
+      "reference_response": "The United Arab Emirates (UAE) was established on December 2, 1971."
     },
     {
       "test_case_name": "aiResponsesAreClearArabic",

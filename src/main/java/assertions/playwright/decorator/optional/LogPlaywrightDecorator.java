@@ -141,6 +141,13 @@ public class LogPlaywrightDecorator implements Assertions<String> {
     }
 
     @Override
+    public String assertAIResponseSimilarityAR(String expected, String actual) {
+        String result = this.assertions.assertAIResponseSimilarityAR(expected, actual);
+        Allure.addAttachment("Assert AI response similarity", "text/plain", "Actual response: " + actual + "\n\nExpected response: " + expected + "\n\nResult: " + result);
+        return null;
+    }
+
+    @Override
     public String assertAIResponseHallucination(List<String> sources, String actual) {
         String result = this.assertions.assertAIResponseHallucination(sources, actual);
         Allure.addAttachment("Assert AI response Hallucination", "text/plain", "Actual response: " + actual + "\n\nResources: " + String.join(" ", sources) + "\n\nResult: " + result);
