@@ -13,9 +13,6 @@ public interface Platform extends Config{
     @Key("browser")
     String browser();
 
-    @Key("tool")
-    String tool();
-
     @DefaultValue("30000")
     @Key("scriptTimeoutSeconds")
     int scriptTimeoutSeconds();
@@ -61,17 +58,8 @@ public interface Platform extends Config{
     @Key("remotePlaywrightUrl")
     String remotePlaywrightUrl();
 
-    @Key("captureTraffic")
-    boolean captureTraffic();
-
     @Key("apiHost")
     String apiHost();
-
-    @Key("changeDriven")
-    boolean changeDriven();
-
-    @Key("useCentralizedLocators")
-    boolean useCentralizedLocators();
 
     @Key("cbtPlatform")
     String cbtPlatform();
@@ -115,7 +103,6 @@ public interface Platform extends Config{
         static Platform platform = ConfigFactory.create(Platform.class);
 
         public static String browser = platform.browser();
-        public static String tool = platform.tool();
         public static int scriptTimeoutSeconds = platform.scriptTimeoutSeconds();
         public static int setPageLoadTimeout = platform.setPageLoadTimeout();
         public static int setImplicitWaitTimeout = platform.setImplicitWaitTimeout();
@@ -129,10 +116,6 @@ public interface Platform extends Config{
         public static List<String> remoteBrowsers = platform.remoteBrowsers();
         public static List<String> localBrowsers = platform.localBrowsers();
         public static String remotePlaywrightUrl = platform.remotePlaywrightUrl();
-        public static boolean captureTraffic = platform.captureTraffic();
-        public static String apiHost = platform.apiHost();
-        public static boolean changeDriven = platform.changeDriven();
-        public static boolean useCentralizedLocators = platform.useCentralizedLocators();
         public static String cbtPlatform = platform.cbtPlatform();
         public static String cbtBrowserVersion = platform.cbtBrowserVersion();
         public static String lambdaUsername = platform.lambdaUsername();
